@@ -303,7 +303,7 @@ fn prepare(manifest: &Value) -> Result<Value, String> {
         let rel = Path::new(val)
             .strip_prefix(&root)
             .map_err(|e| e.to_string())?;
-        let rel_str = rel.to_string_lossy();
+        let rel_str = rel.to_string_lossy().replace('\\', "/");
         let proj_dir = if rel_str == "." || rel_str.is_empty() {
             "$PROJECT_DIR$".to_string()
         } else {
@@ -472,12 +472,13 @@ mod tests {
     #[test]
     fn binding_plan_and_prepare_match_python_contract() {
         let (_tmp, _repo, wt) = setup_fixture();
+        let wt_canon = fs::canonicalize(&wt).unwrap();
 
         let p = plan(&wt, &["service".into()], &["service/Main.java".into()]).unwrap();
-        assert_eq!(p["projectRoot"], wt.to_string_lossy().as_ref());
+        assert_eq!(p["projectRoot"], wt_canon.to_string_lossy().as_ref());
         assert_eq!(
             p["gradleRoots"],
-            json!([wt.join("service").to_string_lossy()])
+            json!([wt_canon.join("service").to_string_lossy()])
         );
         assert_eq!(p["state"], "PREPARED_INPUTS");
 

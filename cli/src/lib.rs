@@ -972,7 +972,16 @@ mod tests {
         let xml_path = dir.path().join("TEST-compile.xml");
         let pin = "a".repeat(64);
         let mut r = BuildReceipts::new(xml_path.clone(), pin.clone());
-        r.run("compile_guard", &["true".into()]).unwrap();
+        #[cfg(windows)]
+        let ok_cmd: Vec<String> = vec!["cmd".into(), "/C".into(), "exit 0".into()];
+        #[cfg(not(windows))]
+        let ok_cmd: Vec<String> = vec!["true".into()];
+        #[cfg(windows)]
+        let fail_cmd: Vec<String> = vec!["cmd".into(), "/C".into(), "exit 1".into()];
+        #[cfg(not(windows))]
+        let fail_cmd: Vec<String> = vec!["false".into()];
+
+        r.run("compile_guard", &ok_cmd).unwrap();
         let content = fs::read_to_string(&xml_path).unwrap();
         assert!(content.contains("tests=\"1\""));
         assert!(content.contains("failures=\"0\""));
@@ -980,10 +989,10 @@ mod tests {
         assert!(content.contains("name=\"compile_guard\""));
         assert!(content.contains(&format!("value=\"{pin}\"")));
         assert_eq!(
-            r.run("compile_guard", &["true".into()]).unwrap_err(),
+            r.run("compile_guard", &ok_cmd).unwrap_err(),
             "DUPLICATE_BUILD_STEP"
         );
-        assert!(r.run("failing_step", &["false".into()]).is_err());
+        assert!(r.run("failing_step", &fail_cmd).is_err());
         let content2 = fs::read_to_string(&xml_path).unwrap();
         assert!(content2.contains("failures=\"1\""));
         assert!(content2.contains("<failure "));
@@ -1078,7 +1087,9 @@ mod tests {
 
                     if method == "notifications/initialized" {
                         let mut w = stream;
-                        let _ = w.write_all(b"HTTP/1.1 202 Accepted\r\nContent-Length: 0\r\n\r\n");
+                        let _ = w.write_all(
+                            b"HTTP/1.1 202 Accepted\r\nConnection: close\r\nContent-Length: 0\r\n\r\n",
+                        );
                         continue;
                     }
                     if req_name == target_name {
@@ -1086,7 +1097,7 @@ mod tests {
                         if n == 0 {
                             let mut w = stream;
                             let _ = w.write_all(
-                                b"HTTP/1.1 404 Not Found\r\nContent-Length: 33\r\n\r\nStreamable HTTP session not found",
+                                b"HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 33\r\n\r\nStreamable HTTP session not found",
                             );
                             if !should_retry {
                                 break;
@@ -1103,7 +1114,7 @@ mod tests {
                     let mut w = stream;
                     let _ = w.write_all(
                         format!(
-                            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{resp_body}",
+                            "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{resp_body}",
                             resp_body.len()
                         )
                         .as_bytes(),
@@ -1160,7 +1171,9 @@ mod tests {
 
                 if method == "notifications/initialized" {
                     let mut w = stream;
-                    let _ = w.write_all(b"HTTP/1.1 202 Accepted\r\nContent-Length: 0\r\n\r\n");
+                    let _ = w.write_all(
+                        b"HTTP/1.1 202 Accepted\r\nConnection: close\r\nContent-Length: 0\r\n\r\n",
+                    );
                     continue;
                 }
                 if name == "apply_patch" {
@@ -1171,7 +1184,9 @@ mod tests {
                 }
                 if name == "read_file" && reads_srv.fetch_add(1, Ordering::SeqCst) == 0 {
                     let mut w = stream;
-                    let _ = w.write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n");
+                    let _ = w.write_all(
+                        b"HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n",
+                    );
                     continue;
                 }
                 let resp_body = if name == "read_file" {
@@ -1182,7 +1197,7 @@ mod tests {
                 };
                 let mut w = stream;
                 let resp = format!(
-                    "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{resp_body}",
+                    "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{resp_body}",
                     resp_body.len()
                 );
                 let _ = w.write_all(resp.as_bytes());
@@ -1253,7 +1268,7 @@ mod tests {
 
             let mut w = stream;
             let headers = format!(
-                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Encoding: gzip\r\nVary: Accept-Encoding\r\nContent-Length: {}\r\n\r\n",
+                "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Encoding: gzip\r\nVary: Accept-Encoding\r\nContent-Length: {}\r\n\r\n",
                 gz_bytes.len()
             );
             w.write_all(headers.as_bytes()).unwrap();
@@ -1338,7 +1353,7 @@ mod tests {
 
             let mut w = stream;
             let headers = format!(
-                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Encoding: gzip\r\nContent-Length: {}\r\n\r\n",
+                "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Encoding: gzip\r\nContent-Length: {}\r\n\r\n",
                 gz_bytes.len()
             );
             w.write_all(headers.as_bytes()).unwrap();

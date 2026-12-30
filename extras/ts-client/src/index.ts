@@ -1,3 +1,5 @@
+declare const process: { readonly env?: Readonly<Record<string, string | undefined>> } | undefined;
+
 export const DEFAULT_IDEA_CONTROL_URL = "http://127.0.0.1:64344/mcp";
 export const DEFAULT_IDEA_NATIVE_URL = "http://127.0.0.1:64342/stream";
 
@@ -19,11 +21,13 @@ export class IdeaMcpError extends Error {
 }
 
 export function resolveIdeaControlUrl(): string {
-  return process.env.AGENT_IDEA_CONTROL_URL?.trim() || process.env.LUMA_IDEA_CONTROL_URL?.trim() || DEFAULT_IDEA_CONTROL_URL;
+  const env = typeof process !== "undefined" ? process?.env : undefined;
+  return env?.IDEA_PSI_MCP_CONTROL_URL?.trim() || env?.AGENT_IDEA_CONTROL_URL?.trim() || env?.LUMA_IDEA_CONTROL_URL?.trim() || DEFAULT_IDEA_CONTROL_URL;
 }
 
 export function resolveIdeaNativeUrl(): string {
-  return process.env.AGENT_IDEA_NATIVE_URL?.trim() || process.env.LUMA_IDEA_NATIVE_URL?.trim() || DEFAULT_IDEA_NATIVE_URL;
+  const env = typeof process !== "undefined" ? process?.env : undefined;
+  return env?.IDEA_PSI_MCP_NATIVE_URL?.trim() || env?.AGENT_IDEA_NATIVE_URL?.trim() || env?.LUMA_IDEA_NATIVE_URL?.trim() || DEFAULT_IDEA_NATIVE_URL;
 }
 
 /** Parses both plain JSON and text/event-stream SSE MCP HTTP responses. */

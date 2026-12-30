@@ -182,6 +182,7 @@ idea-psi-database-discover --database app_db --schema app_schema
 - [`cli/`](cli/) — Pure Rust CLI suite (10 binaries including `idea-psi-setup` and `idea-psi-build-plugin`)
 - [`skills/idea-psi-mcp/`](skills/idea-psi-mcp/) — Cross-client Agent Skill (`SKILL.md`, `runtime-contract.json`, `agents/openai.yaml`, 10 references incl. PostgreSQL)
 - [`configs/`](configs/) — Copy-paste MCP config templates for major AI CLIs
+- [`CHANGELOG.md`](CHANGELOG.md) — Engineering evolution history (`0.1.18` → `0.1.54`)
 - [`docs/protocol-v2.md`](docs/protocol-v2.md) — Control Plane Protocol v2 specification (23 tools, Compact, Batch, Shadow PSI)
 - [`docs/marketplace-release.md`](docs/marketplace-release.md) — JetBrains Marketplace review, signing & automated release guide
 - [`extras/pi-extension/`](extras/pi-extension/) — Self-contained native Pi Extension (9 semantic & shadow/physical PSI tools + 6 read-only-safe PostgreSQL tools + `/idea-status`, auto-installed by `idea-psi-setup install --clients pi`)

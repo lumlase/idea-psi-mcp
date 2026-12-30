@@ -183,6 +183,7 @@ idea-psi-database-discover --database app_db --schema app_schema
 - [`cli/`](cli/) — 纯 Rust CLI 工具集（10 个二进制，含 `idea-psi-setup` 与 `idea-psi-build-plugin`）
 - [`skills/idea-psi-mcp/`](skills/idea-psi-mcp/) — 跨客户端标准 Agent Skill（`SKILL.md`、`runtime-contract.json`、`agents/openai.yaml` 及 10 份参考文档，含 PostgreSQL 契约）
 - [`configs/`](configs/) — 主流 AI CLI 即用型 MCP 配置模板
+- [`CHANGELOG.md`](CHANGELOG.md) — 从 `0.1.18` 到 `0.1.54` 的完整演进史
 - [`docs/protocol-v2.md`](docs/protocol-v2.md) — 控制面协议 v2 完整规范（23 工具、Compact、Batch、Shadow PSI）
 - [`docs/marketplace-release.md`](docs/marketplace-release.md) — JetBrains Marketplace 上架、插件签名与自动发布清单
 - [`extras/pi-extension/`](extras/pi-extension/) — 零外部依赖原生 Pi Extension（9 个高阶语义与影子/物理 PSI 诊断工具 + 6 个只读安全 PostgreSQL 工具 + `/idea-status` 命令，可由 `idea-psi-setup install --clients pi` 一键安装）

@@ -54,7 +54,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: Typecheck TS client
         working-directory: extras/ts-client
-        run: npx --yes typescript@5.8 tsc --noEmit
+        run: npx --yes -p typescript@5.8 tsc --noEmit
       - name: Test Pi extension
         working-directory: extras/pi-extension
         run: bun test
