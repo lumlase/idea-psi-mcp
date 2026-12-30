@@ -7,6 +7,8 @@ English | [简体中文](README.zh-CN.md)
 > Works alongside JetBrains' official `com.intellij.mcpServer` plugin via official extension points — **zero binary patching of JetBrains plugins**.
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/lumlase/idea-psi-mcp)](https://github.com/lumlase/idea-psi-mcp/releases/latest)
+[![CI](https://github.com/lumlase/idea-psi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/lumlase/idea-psi-mcp/actions/workflows/ci.yml)
 [![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-2026.3%2B-orange.svg)](#requirements)
 
 ## Why IDEA-PSI-MCP?
@@ -39,7 +41,7 @@ JetBrains' built-in MCP Server (`127.0.0.1:64342/stream`) gives AI agents basic 
 
 ### Observed Production Telemetry & Latency
 
-Measured on a real multi-repo IntelliJ IDEA 2026.3 instance running `agent-idea 0.1.54`:
+Measured on a real multi-repo IntelliJ IDEA 2026.3 instance running `IDEA-PSI-MCP 0.1.54+`:
 
 - **End-to-end 18-check read-only suite (`idea-psi-regression`)**: **365 ms total** (0 failures, 0 leftover leases)
   - `health` / `tools/list` / `type_hierarchy_readonly`: **0–1 ms**
@@ -53,11 +55,25 @@ Measured on a real multi-repo IntelliJ IDEA 2026.3 instance running `agent-idea 
 
 ## Quick Start (One-Command Setup — Linux / macOS / Windows)
 
-Prebuilt release archives (`linux-x86_64`, `linux-aarch64`, `macos-aarch64`, `macos-x86_64`, `windows-x86_64`) and the universal IntelliJ IDEA plugin ZIP are automatically published on GitHub Releases for every `v*` tag (with `SHA256SUMS.txt`).
+Prebuilt release archives (`linux-x86_64`, `linux-aarch64`, `macos-aarch64`, `macos-x86_64`, `windows-x86_64`), the universal IntelliJ IDEA plugin ZIP (`idea-psi-mcp-0.1.56.zip`), and `SHA256SUMS.txt` are published on [GitHub Releases](https://github.com/lumlase/idea-psi-mcp/releases/latest).
 
-### 1. Build & Install the Rust CLI + Wire All Detected AI CLIs
+### 1. Install the Rust CLI & Wire Detected AI CLIs
 
-**Linux / macOS:**
+**Option A — Prebuilt Release Binaries (Fastest, No Rust Toolchain Required):**
+
+Download the archive for your platform from [GitHub Releases (`v0.1.56`)](https://github.com/lumlase/idea-psi-mcp/releases/tag/v0.1.56), extract the 10 binaries onto your `PATH` (e.g. `~/.local/bin` or `%LOCALAPPDATA%\idea-psi-mcp\bin`), and run:
+
+```bash
+# Preview wiring into all detected AI CLIs
+idea-psi-setup install --dry-run
+
+# Apply (creates timestamped backups, preserves all existing MCPs/models/credentials)
+idea-psi-setup install
+```
+
+**Option B — Build from Source:**
+
+*Linux / macOS:*
 
 ```bash
 git clone https://github.com/lumlase/idea-psi-mcp.git
@@ -70,7 +86,7 @@ cd idea-psi-mcp
 ./install.sh --setup
 ```
 
-**Windows (PowerShell):**
+*Windows (PowerShell):*
 
 ```powershell
 git clone https://github.com/lumlase/idea-psi-mcp.git
@@ -83,32 +99,41 @@ cd idea-psi-mcp
 .\install.ps1 -Setup
 ```
 
-Or manage clients explicitly at any time:
+Manage individual clients explicitly at any time:
 
 ```bash
 idea-psi-setup status
-idea-psi-setup install --clients claude,codex,cursor,opencode
+idea-psi-setup install --clients claude,codex,cursor,opencode,pi
 idea-psi-setup uninstall --clients cursor
 ```
 
-### 2. Build & Install the IntelliJ IDEA Plugin
+### 2. Install the IntelliJ IDEA Plugin
 
-Requires **IntelliJ IDEA 2026.3+ (`263.*`)** with JetBrains' official **MCP Server** plugin enabled and **JDK 25**.
+<a id="requirements"></a>
+Requires **IntelliJ IDEA 2026.3+ (`263.*`)** with JetBrains' official **MCP Server** plugin enabled (building from source also requires **JDK 25**).
 
-**Option A — Fast Local Build (against your installed IntelliJ IDEA, runs all 3 Kotlin test suites in seconds):**
+**Option A — Install Prebuilt Plugin ZIP (Fastest, No Gradle/JDK Build Required):**
+
+Download `idea-psi-mcp-0.1.56.zip` from [GitHub Releases (`v0.1.56`)](https://github.com/lumlase/idea-psi-mcp/releases/tag/v0.1.56), then either install via **Settings → Plugins → ⚙️ → Install Plugin from Disk...** or run:
+
+```bash
+idea-psi-setup install-plugin --zip /path/to/idea-psi-mcp-0.1.56.zip
+```
+
+**Option B — Fast Local Build (against your installed IntelliJ IDEA, runs all 3 Kotlin test suites in seconds):**
 
 ```bash
 idea-psi-build-plugin
 idea-psi-setup install-plugin --zip plugin/build/distributions/idea-psi-mcp-0.1.56.zip
 ```
 
-**Option B — Standard Gradle Build:**
+**Option C — Standard Gradle Build:**
 
 ```bash
 cd plugin
-./gradlew buildPlugin -PlocalIdeaPath=/path/to/intellij-idea
+gradle buildPlugin -PlocalIdeaPath=/path/to/intellij-idea
 # Or fetch JetBrains platform remotely:
-./gradlew buildPlugin
+gradle buildPlugin
 ```
 
 Restart IntelliJ IDEA, then verify live connectivity:
@@ -172,19 +197,22 @@ idea-psi-database-discover --database app_db --schema app_schema
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `-Dagent.idea.control.port` / `AGENT_IDEA_CONTROL_PORT` | `64344` | Control plane HTTP port (`0` disables; legacy `-Dlumlase.idea.control.port` also supported) |
-| `-Dagent.idea.blocked.roots` / `AGENT_IDEA_BLOCKED_ROOTS` | *(empty)* | Comma/colon-separated aggregate workspace roots blocked from code lease binding |
+| `-Didea.psi.mcp.control.port` / `IDEA_PSI_MCP_CONTROL_PORT` | `64344` | Control plane HTTP port (`0` disables; also accepts legacy `-Dagent.idea.control.port`, `AGENT_IDEA_CONTROL_PORT`, `-Dlumlase.idea.control.port`) |
+| `-Didea.psi.mcp.blocked.roots` / `IDEA_PSI_MCP_BLOCKED_ROOTS` | *(empty)* | Comma/path-separator-delimited aggregate workspace roots blocked from code lease binding (also accepts legacy `-Dagent.idea.blocked.roots`, `AGENT_IDEA_BLOCKED_ROOTS`) |
+| `IDEA_PSI_MCP_CONTROL_URL` / `IDEA_PSI_MCP_NATIVE_URL` | `127.0.0.1:64344/mcp` / `64342/stream` | Endpoint overrides for TS SDK & Pi Extension (also accepts `AGENT_IDEA_*`) |
 | `AGENT_IDEA_WORKTREE_RESOLVER` | *(unset)* | Optional external CLI supporting `task-info --path <dir>` for custom overlay/worktree mounts |
+| `AGENT_IDEA_PROTECTED_DBS` | *(empty)* | Optional comma-separated extra PostgreSQL DB/schema names permanently blocked from writes in Pi Extension |
 
 ## Repository Layout
 
-- [`plugin/`](plugin/) — IntelliJ IDEA Kotlin plugin (`dev.lumlase.idea-psi-mcp`, 26 source files + 4 test suites + Gradle 2.x config)
+- [`plugin/`](plugin/) — IntelliJ IDEA Kotlin plugin (`dev.lumlase.idea-psi-mcp`, 26 source files + 4 test suites + IntelliJ Platform Gradle Plugin `2.20.1`)
 - [`cli/`](cli/) — Pure Rust CLI suite (10 binaries including `idea-psi-setup` and `idea-psi-build-plugin`)
 - [`skills/idea-psi-mcp/`](skills/idea-psi-mcp/) — Cross-client Agent Skill (`SKILL.md`, `runtime-contract.json`, `agents/openai.yaml`, 10 references incl. PostgreSQL)
 - [`configs/`](configs/) — Copy-paste MCP config templates for major AI CLIs
-- [`CHANGELOG.md`](CHANGELOG.md) — Engineering evolution history (`0.1.18` → `0.1.54`)
+- [`CHANGELOG.md`](CHANGELOG.md) — Engineering evolution history (`0.1.18` → `0.1.56`)
 - [`docs/protocol-v2.md`](docs/protocol-v2.md) — Control Plane Protocol v2 specification (23 tools, Compact, Batch, Shadow PSI)
 - [`docs/marketplace-release.md`](docs/marketplace-release.md) — JetBrains Marketplace review, signing & automated release guide
+- [`.github/workflows/`](.github/workflows/) — Cross-platform CI (`ci.yml`) and 5-architecture GitHub Release + JetBrains Marketplace publishing (`release.yml`)
 - [`extras/pi-extension/`](extras/pi-extension/) — Self-contained native Pi Extension (9 semantic & shadow/physical PSI tools + 6 read-only-safe PostgreSQL tools + `/idea-status`, auto-installed by `idea-psi-setup install --clients pi`)
 - [`extras/ts-client/`](extras/ts-client/) — Zero-dependency TypeScript Streamable HTTP MCP client SDK
 - [`extras/linux-server-mode/`](extras/linux-server-mode/) — Optional Linux `serverMode` supervisor, stale lock guard & atomic offline plugin updater

@@ -21,4 +21,4 @@ This plugin is structured to satisfy JetBrains Marketplace review and automated 
    - `PRIVATE_KEY` — PEM private key
    - `PRIVATE_KEY_PASSWORD` — Key passphrase (if encrypted)
 4. **First-Time Manual Upload**:
-   JetBrains Marketplace requires the very first version of a new plugin ID to be uploaded manually through the web portal (<https://plugins.jetbrains.com/plugin/add>) to trigger initial human review (typically 1–3 business days). Once approved, subsequent tags (`git tag v0.1.55 && git push --tags`) publish automatically via `.github/workflows/release.yml`.
+   JetBrains Marketplace requires the very first version of a new plugin ID to be uploaded manually through the web portal (<https://plugins.jetbrains.com/plugin/add>) to trigger initial human review (typically 1–3 business days). You can directly download the verified `idea-psi-mcp-0.1.56.zip` from [GitHub Releases](https://github.com/lumlase/idea-psi-mcp/releases/latest) for this first upload. Once approved, subsequent tags (`git tag -a v0.1.57 -m "Release v0.1.57" && git push origin v0.1.57`) publish automatically via `.github/workflows/release.yml`.

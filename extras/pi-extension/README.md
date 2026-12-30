@@ -28,7 +28,7 @@ pi -e ./extras/pi-extension/index.ts
 
 ## Environment Variables
 
-- `AGENT_IDEA_CONTROL_URL` (default `http://127.0.0.1:64344/mcp`)
-- `AGENT_IDEA_NATIVE_URL` (default `http://127.0.0.1:64342/stream`)
+- `IDEA_PSI_MCP_CONTROL_URL` (default `http://127.0.0.1:64344/mcp`; also accepts legacy `AGENT_IDEA_CONTROL_URL`)
+- `IDEA_PSI_MCP_NATIVE_URL` (default `http://127.0.0.1:64342/stream`; also accepts legacy `AGENT_IDEA_NATIVE_URL`)
 - `AGENT_IDEA_PROTECTED_DBS` (optional comma-separated extra database/schema names permanently blocked from SQL writes)
 - `AGENT_IDEA_WORKTREE_RESOLVER` (optional external CLI for custom overlay/worktree base-repo resolution)

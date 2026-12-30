@@ -1,11 +1,12 @@
 # Changelog
 
-All notable engineering milestones of **IDEA-PSI-MCP** (covering its evolution from internal IntelliJ MCP lease extension `0.1.18` through standalone open-source release `0.1.54`) are documented in this file.
+All notable engineering milestones of **IDEA-PSI-MCP** (covering its evolution from internal IntelliJ MCP lease extension `0.1.18` through standalone cross-platform open-source release `0.1.56`) are documented in this file.
 
-## [0.1.56] — Reliable macOS Dual-Arch Cross-Build & First Full GitHub Release
+## [0.1.56] — First Full All-Platform GitHub Release & Dual-Arch macOS Cross-Build
 
+- Published complete 7-asset GitHub Release (`v0.1.56`) with all 6 workflow jobs green: `idea-psi-mcp-0.1.56.zip`, prebuilt CLI archives for `linux-x86_64`, `linux-aarch64`, `macos-aarch64`, `macos-x86_64`, `windows-x86_64`, and `SHA256SUMS.txt`.
 - Switched macOS CI and Release workflows to `macos-15-intel`, cross-compiling both `aarch64-apple-darwin` (Apple Silicon) and `x86_64-apple-darwin` (Intel) in a single job.
-- Added resilient release guards (`always()`) ensuring verified Linux, Windows, macOS, and IntelliJ IDEA plugin archives publish with `SHA256SUMS.txt`.
+- Added resilient release guards (`always()`) and updated GitHub Actions to Node 24-ready versions (`checkout@v7`, `setup-node@v7`, `setup-java@v6`, `upload-artifact@v7`, `download-artifact@v8`, `setup-gradle@v6`, `action-gh-release@v3`).
 
 ## [0.1.55] — Cross-Platform CI & Automated All-Platform GitHub Release
 

@@ -1,6 +1,6 @@
 # IDEA-PSI-MCP Control Plane Protocol (v2)
 
-Endpoint: `http://127.0.0.1:64344/mcp` (configurable via `-Dagent.idea.control.port=<port>`, `0` disables).
+Endpoint: `http://127.0.0.1:64344/mcp` (configurable via `-Didea.psi.mcp.control.port=<port>` / `IDEA_PSI_MCP_CONTROL_PORT`, `0` disables; legacy `-Dagent.idea.control.port` also supported).
 
 ## Transport Enhancements
 

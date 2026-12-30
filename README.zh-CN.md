@@ -7,6 +7,8 @@
 > 通过 JetBrains 官方公开扩展点与内置 `com.intellij.mcpServer` 协同工作——**零二进制补丁侵入官方插件**。
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/lumlase/idea-psi-mcp)](https://github.com/lumlase/idea-psi-mcp/releases/latest)
+[![CI](https://github.com/lumlase/idea-psi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/lumlase/idea-psi-mcp/actions/workflows/ci.yml)
 [![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-2026.3%2B-orange.svg)](#环境要求)
 
 ## 为什么需要 IDEA-PSI-MCP？
@@ -39,7 +41,7 @@ JetBrains 原生内置的 MCP Server（`127.0.0.1:64342/stream`）提供了基�
 
 ### 实机运行观测数据
 
-在真实多仓 IntelliJ IDEA 2026.3 实例（`agent-idea 0.1.54`）上的实测指标：
+在真实多仓 IntelliJ IDEA 2026.3 实例（`IDEA-PSI-MCP 0.1.54+`）上的实测指标：
 
 - **18 项端到端只读回归（`idea-psi-regression`）**：总耗时 **365 ms**（0 失败、0 租约残留）
   - `health` / `tools/list` / `type_hierarchy_readonly`：**0–1 ms**
@@ -53,11 +55,25 @@ JetBrains 原生内置的 MCP Server（`127.0.0.1:64342/stream`）提供了基�
 
 ## 快速开始（全平台开箱即用：Linux / macOS / Windows）
 
-每个 `v*` Release Tag 均通过 GitHub Actions 自动产出全平台预编译 CLI 压缩包（`linux-x86_64`、`linux-aarch64`、`macos-aarch64`、`macos-x86_64`、`windows-x86_64`）、全平台通用 IntelliJ IDEA 插件包及 `SHA256SUMS.txt`，也可按如下方式一键源码编译安装：
+[GitHub Releases（最新 `v0.1.56`）](https://github.com/lumlase/idea-psi-mcp/releases/latest) 已自动提供全平台预编译 CLI 压缩包（`linux-x86_64`、`linux-aarch64`、`macos-aarch64`、`macos-x86_64`、`windows-x86_64`）、全平台通用 IntelliJ IDEA 插件包（`idea-psi-mcp-0.1.56.zip`）与 `SHA256SUMS.txt`，无需本地安装 Rust 或 Gradle 即可直接使用，也支持从源码一键编译。
 
-### 1. 编译安装 Rust CLI 并一键接入所有已检测到的 AI CLI
+### 1. 安装 Rust CLI 并一键接入所有已检测到的 AI CLI
 
-**Linux / macOS：**
+**方式 A — 直接下载预编译 Release（最快，免装 Rust 工具链）：**
+
+从 [GitHub Releases (`v0.1.56`)](https://github.com/lumlase/idea-psi-mcp/releases/tag/v0.1.56) 下载对应平台的压缩包，将 10 个二进制解压到 `PATH`（如 `~/.local/bin` 或 `%LOCALAPPDATA%\idea-psi-mcp\bin`），然后运行：
+
+```bash
+# 预览对已安装 AI CLI 的接入改动
+idea-psi-setup install --dry-run
+
+# 正式应用（自动创建带时间戳的 .bak 备份，完整保留已有其他 MCP、模型与凭据）
+idea-psi-setup install
+```
+
+**方式 B — 源码一键编译安装：**
+
+*Linux / macOS：*
 
 ```bash
 git clone https://github.com/lumlase/idea-psi-mcp.git
@@ -70,7 +86,7 @@ cd idea-psi-mcp
 ./install.sh --setup
 ```
 
-**Windows（PowerShell）：**
+*Windows（PowerShell）：*
 
 ```powershell
 git clone https://github.com/lumlase/idea-psi-mcp.git
@@ -87,29 +103,37 @@ cd idea-psi-mcp
 
 ```bash
 idea-psi-setup status
-idea-psi-setup install --clients claude,codex,cursor,opencode
+idea-psi-setup install --clients claude,codex,cursor,opencode,pi
 idea-psi-setup uninstall --clients cursor
 ```
 
-### 2. 构建并安装 IntelliJ IDEA 插件
+### 2. 安装 IntelliJ IDEA 插件
 
 <a id="环境要求"></a>
-**环境要求**：**IntelliJ IDEA 2026.3+（`263.*`）**（已启用官方 **MCP Server** 插件）与 **JDK 25**。
+**环境要求**：**IntelliJ IDEA 2026.3+（`263.*`）**（已启用官方 **MCP Server** 插件；从源码构建时另需 **JDK 25**）。
 
-**方式 A — 本机极速构建（自动探测本机 IDEA 安装目录，数秒内跑通全部 3 套 Kotlin 行为单测并打包）：**
+**方式 A — 直接安装预编译插件 ZIP（最快，免 Gradle/JDK 编译）：**
+
+从 [GitHub Releases (`v0.1.56`)](https://github.com/lumlase/idea-psi-mcp/releases/tag/v0.1.56) 下载 `idea-psi-mcp-0.1.56.zip`，在 IDEA 中通过 **Settings → Plugins → ⚙️ → Install Plugin from Disk...** 安装，或直接执行：
+
+```bash
+idea-psi-setup install-plugin --zip /path/to/idea-psi-mcp-0.1.56.zip
+```
+
+**方式 B — 本机极速构建（自动探测本机 IDEA 安装目录，数秒内跑通全部 3 套 Kotlin 行为单测并打包）：**
 
 ```bash
 idea-psi-build-plugin
 idea-psi-setup install-plugin --zip plugin/build/distributions/idea-psi-mcp-0.1.56.zip
 ```
 
-**方式 B — 标准 Gradle 构建：**
+**方式 C — 标准 Gradle 构建：**
 
 ```bash
 cd plugin
-./gradlew buildPlugin -PlocalIdeaPath=/path/to/intellij-idea
+gradle buildPlugin -PlocalIdeaPath=/path/to/intellij-idea
 # 或从 JetBrains 仓库在线拉取平台依赖：
-./gradlew buildPlugin
+gradle buildPlugin
 ```
 
 重启 IntelliJ IDEA 后，运行在线只读自检：
@@ -173,19 +197,22 @@ idea-psi-database-discover --database app_db --schema app_schema
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `-Dagent.idea.control.port` / `AGENT_IDEA_CONTROL_PORT` | `64344` | 控制面 HTTP 端口（设为 `0` 禁用；同时向下兼容 `-Dlumlase.idea.control.port`） |
-| `-Dagent.idea.blocked.roots` / `AGENT_IDEA_BLOCKED_ROOTS` | *(空)* | 逗号或路径分隔符分隔的聚合工作区根目录列表，禁止被绑定为代码编辑 worktree |
+| `-Didea.psi.mcp.control.port` / `IDEA_PSI_MCP_CONTROL_PORT` | `64344` | 控制面 HTTP 端口（设为 `0` 禁用；同时向下兼容 `-Dagent.idea.control.port`、`AGENT_IDEA_CONTROL_PORT`、`-Dlumlase.idea.control.port`） |
+| `-Didea.psi.mcp.blocked.roots` / `IDEA_PSI_MCP_BLOCKED_ROOTS` | *(空)* | 逗号或路径分隔符分隔的聚合工作区根目录列表，禁止被绑定为代码编辑 worktree（兼容 `-Dagent.idea.blocked.roots`、`AGENT_IDEA_BLOCKED_ROOTS`） |
+| `IDEA_PSI_MCP_CONTROL_URL` / `IDEA_PSI_MCP_NATIVE_URL` | `127.0.0.1:64344/mcp` / `64342/stream` | TS SDK 与 Pi 扩展的服务端地址覆盖（向下兼容 `AGENT_IDEA_*`） |
 | `AGENT_IDEA_WORKTREE_RESOLVER` | *(未设置)* | 可选外部工作区解析命令（支持 `task-info --path <dir>`），用于自定义 overlay/挂载工作区 |
+| `AGENT_IDEA_PROTECTED_DBS` | *(空)* | 可选逗号分隔的额外受保护 PostgreSQL 库/Schema 名，在 Pi 扩展中永久禁止写操作 |
 
 ## 仓库目录结构
 
-- [`plugin/`](plugin/) — IntelliJ IDEA Kotlin 插件源码（`dev.lumlase.idea-psi-mcp`，26 个源码文件 + 4 套测试 + Gradle 2.x 配置）
+- [`plugin/`](plugin/) — IntelliJ IDEA Kotlin 插件源码（`dev.lumlase.idea-psi-mcp`，26 个源码文件 + 4 套测试 + IntelliJ Platform Gradle Plugin `2.20.1`）
 - [`cli/`](cli/) — 纯 Rust CLI 工具集（10 个二进制，含 `idea-psi-setup` 与 `idea-psi-build-plugin`）
 - [`skills/idea-psi-mcp/`](skills/idea-psi-mcp/) — 跨客户端标准 Agent Skill（`SKILL.md`、`runtime-contract.json`、`agents/openai.yaml` 及 10 份参考文档，含 PostgreSQL 契约）
 - [`configs/`](configs/) — 主流 AI CLI 即用型 MCP 配置模板
-- [`CHANGELOG.md`](CHANGELOG.md) — 从 `0.1.18` 到 `0.1.54` 的完整演进史
+- [`CHANGELOG.md`](CHANGELOG.md) — 从 `0.1.18` 到 `0.1.56` 的完整演进史
 - [`docs/protocol-v2.md`](docs/protocol-v2.md) — 控制面协议 v2 完整规范（23 工具、Compact、Batch、Shadow PSI）
 - [`docs/marketplace-release.md`](docs/marketplace-release.md) — JetBrains Marketplace 上架、插件签名与自动发布清单
+- [`.github/workflows/`](.github/workflows/) — 跨平台 CI（`ci.yml`）与 5 架构 GitHub Release + JetBrains Marketplace 自动发布流水线（`release.yml`）
 - [`extras/pi-extension/`](extras/pi-extension/) — 零外部依赖原生 Pi Extension（9 个高阶语义与影子/物理 PSI 诊断工具 + 6 个只读安全 PostgreSQL 工具 + `/idea-status` 命令，可由 `idea-psi-setup install --clients pi` 一键安装）
 - [`extras/ts-client/`](extras/ts-client/) — 零依赖 TypeScript Streamable HTTP MCP 客户端 SDK
 - [`extras/linux-server-mode/`](extras/linux-server-mode/) — 可选 Linux `serverMode` 守护、僵尸锁隔离与停机后原子插件更新器

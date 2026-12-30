@@ -3,7 +3,7 @@
   "protocolRevision": 2,
   "skillVersion": "1.4.0",
   "minPluginVersion": "0.1.34",
-  "recommendedPluginVersion": "0.1.54",
+  "recommendedPluginVersion": "0.1.56",
   "requiredFiles": [
     "SKILL.md",
     "runtime-contract.json",
