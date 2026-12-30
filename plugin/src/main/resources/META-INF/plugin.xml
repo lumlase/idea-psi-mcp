@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>dev.lumlase.idea-psi-mcp</id>
   <name>IDEA-PSI-MCP</name>
-  <version>0.1.55</version>
+  <version>0.1.56</version>
   <vendor url="https://github.com/lumlase/idea-psi-mcp">Lumlase Contributors</vendor>
   <idea-version since-build="263.7307" until-build="263.*"/>
   <description><![CDATA[
@@ -17,6 +17,11 @@
     <p><em>Localhost-only by default (<code>127.0.0.1</code>); sends no telemetry or source code to external servers.</em></p>
   ]]></description>
   <change-notes><![CDATA[
+    <h3>0.1.56</h3>
+    <ul>
+      <li>Switched macOS CI &amp; Release builds to single-runner <code>macos-15-intel</code> cross-compilation producing both Apple Silicon (<code>aarch64</code>) and Intel (<code>x86_64</code>) archives reliably.</li>
+      <li>Added release resilience guard so GitHub Releases publish all verified platform archives plus <code>SHA256SUMS.txt</code> cleanly.</li>
+    </ul>
     <h3>0.1.55</h3>
     <ul>
       <li>Upgraded IntelliJ Platform Gradle Plugin to 2.20.1 with explicit IDEA 2026.3.2 <code>externalSystem</code> bundled modules for clean CI &amp; Marketplace builds.</li>

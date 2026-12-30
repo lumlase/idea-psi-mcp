@@ -2,6 +2,11 @@
 
 All notable engineering milestones of **IDEA-PSI-MCP** (covering its evolution from internal IntelliJ MCP lease extension `0.1.18` through standalone open-source release `0.1.54`) are documented in this file.
 
+## [0.1.56] — Reliable macOS Dual-Arch Cross-Build & First Full GitHub Release
+
+- Switched macOS CI and Release workflows to `macos-15-intel`, cross-compiling both `aarch64-apple-darwin` (Apple Silicon) and `x86_64-apple-darwin` (Intel) in a single job.
+- Added resilient release guards (`always()`) ensuring verified Linux, Windows, macOS, and IntelliJ IDEA plugin archives publish with `SHA256SUMS.txt`.
+
 ## [0.1.55] — Cross-Platform CI & Automated All-Platform GitHub Release
 
 - Upgraded IntelliJ Platform Gradle Plugin to `2.20.1` (`2026.3.2` baseline) and declared IDEA 2026.3 `intellij.platform.externalSystem` / `intellij.platform.externalSystem.impl` bundled modules.
