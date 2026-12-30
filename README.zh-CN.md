@@ -100,7 +100,7 @@ idea-psi-setup uninstall --clients cursor
 
 ```bash
 idea-psi-build-plugin
-idea-psi-setup install-plugin --zip plugin/build/distributions/idea-psi-mcp-0.1.54.zip
+idea-psi-setup install-plugin --zip plugin/build/distributions/idea-psi-mcp-0.1.55.zip
 ```
 
 **方式 B — 标准 Gradle 构建：**

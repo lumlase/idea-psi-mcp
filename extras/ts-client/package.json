@@ -1,6 +1,6 @@
 {
   "name": "@lumlase/idea-psi-mcp-client",
-  "version": "0.1.54",
+  "version": "0.1.55",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Zero-dependency TypeScript Streamable HTTP client for IDEA-PSI-MCP (Compact, Gzip, JSON-RPC 2.0 Batch, version negotiation)",

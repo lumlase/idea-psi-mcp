@@ -99,7 +99,7 @@ Requires **IntelliJ IDEA 2026.3+ (`263.*`)** with JetBrains' official **MCP Serv
 
 ```bash
 idea-psi-build-plugin
-idea-psi-setup install-plugin --zip plugin/build/distributions/idea-psi-mcp-0.1.54.zip
+idea-psi-setup install-plugin --zip plugin/build/distributions/idea-psi-mcp-0.1.55.zip
 ```
 
 **Option B — Standard Gradle Build:**

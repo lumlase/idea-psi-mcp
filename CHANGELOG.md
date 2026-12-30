@@ -2,6 +2,12 @@
 
 All notable engineering milestones of **IDEA-PSI-MCP** (covering its evolution from internal IntelliJ MCP lease extension `0.1.18` through standalone open-source release `0.1.54`) are documented in this file.
 
+## [0.1.55] — Cross-Platform CI & Automated All-Platform GitHub Release
+
+- Upgraded IntelliJ Platform Gradle Plugin to `2.20.1` (`2026.3.2` baseline) and declared IDEA 2026.3 `intellij.platform.externalSystem` / `intellij.platform.externalSystem.impl` bundled modules.
+- Stabilized cross-platform Rust CLI tests across Linux, macOS, and Windows (explicit `Connection: close` in mock HTTP tests, canonical path assertions, and Windows command compatibility).
+- Added automated 5-architecture GitHub Release packaging (`linux-x86_64`, `linux-aarch64`, `macos-aarch64`, `macos-x86_64`, `windows-x86_64`) + IntelliJ IDEA plugin ZIP + `SHA256SUMS.txt`.
+
 ## [0.1.54] — Standalone Open-Source Release & Zero-Transfer Physical PSI
 
 ### Added

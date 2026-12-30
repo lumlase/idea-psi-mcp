@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>dev.lumlase.idea-psi-mcp</id>
   <name>IDEA-PSI-MCP</name>
-  <version>0.1.54</version>
+  <version>0.1.55</version>
   <vendor url="https://github.com/lumlase/idea-psi-mcp">Lumlase Contributors</vendor>
   <idea-version since-build="263.7307" until-build="263.*"/>
   <description><![CDATA[
@@ -17,6 +17,11 @@
     <p><em>Localhost-only by default (<code>127.0.0.1</code>); sends no telemetry or source code to external servers.</em></p>
   ]]></description>
   <change-notes><![CDATA[
+    <h3>0.1.55</h3>
+    <ul>
+      <li>Upgraded IntelliJ Platform Gradle Plugin to 2.20.1 with explicit IDEA 2026.3.2 <code>externalSystem</code> bundled modules for clean CI &amp; Marketplace builds.</li>
+      <li>Stabilized cross-platform Rust CLI tests and automated 5-architecture GitHub Release artifacts (Linux x86_64/aarch64, macOS arm64/x86_64, Windows x86_64).</li>
+    </ul>
     <h3>0.1.54</h3>
     <ul>
       <li>Added zero-transfer physical PSI diagnostics (<code>OPEN_PROJECT_PSI</code>) when <code>content</code> is omitted for already-open physical files.</li>
