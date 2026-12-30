@@ -30,14 +30,6 @@ jobs:
             target: aarch64-unknown-linux-gnu
             asset: idea-psi-mcp-cli-linux-aarch64
             archive: tar.gz
-          - os: macos-latest
-            target: aarch64-apple-darwin
-            asset: idea-psi-mcp-cli-macos-aarch64
-            archive: tar.gz
-          - os: macos-latest
-            target: x86_64-apple-darwin
-            asset: idea-psi-mcp-cli-macos-x86_64
-            archive: tar.gz
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             asset: idea-psi-mcp-cli-windows-x86_64
@@ -93,6 +85,40 @@ jobs:
           name: ${{ matrix.asset }}
           path: dist/${{ matrix.asset }}.${{ matrix.archive }}
 
+  build-cli-macos:
+    name: Build CLI (macOS aarch64 + x86_64)
+    runs-on: macos-15-intel
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Build & package macOS aarch64 + x86_64
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in "aarch64-apple-darwin:idea-psi-mcp-cli-macos-aarch64" "x86_64-apple-darwin:idea-psi-mcp-cli-macos-x86_64"; do
+            target="${pair%%:*}"
+            asset="${pair##*:}"
+            cargo build --release --manifest-path cli/Cargo.toml --target "$target"
+            STAGE="dist/$asset"
+            mkdir -p "$STAGE/bin" "$STAGE/pi-extension"
+            for bin in idea-psi-setup idea-psi-query idea-psi-shadow idea-psi-discover idea-psi-database-discover idea-psi-binding-plan idea-psi-probe idea-psi-regression idea-psi-prepare-sdk idea-psi-build-plugin; do
+              install -m 0755 "cli/target/$target/release/$bin" "$STAGE/bin/$bin"
+            done
+            cp -r skills/idea-psi-mcp "$STAGE/skill-idea-psi-mcp"
+            cp extras/pi-extension/index.ts extras/pi-extension/package.json "$STAGE/pi-extension/"
+            cp -r extras/pi-extension/src "$STAGE/pi-extension/src"
+            cp LICENSE README.md README.zh-CN.md "$STAGE/"
+            tar -C dist -czf "dist/$asset.tar.gz" "$asset"
+          done
+      - name: Upload macOS CLI archives
+        uses: actions/upload-artifact@v7
+        with:
+          name: idea-psi-mcp-cli-macos
+          path: dist/idea-psi-mcp-cli-macos-*.tar.gz
+
   build-plugin:
     name: Build, Verify & Publish IDEA Plugin
     runs-on: ubuntu-latest
@@ -130,8 +156,8 @@ jobs:
 
   publish-github-release:
     name: Create GitHub Release (All Platforms)
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-cli, build-plugin]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') && needs.build-cli.result == 'success' && needs.build-plugin.result == 'success' }}
+    needs: [build-cli, build-cli-macos, build-plugin]
     runs-on: ubuntu-latest
     permissions:
       contents: write
