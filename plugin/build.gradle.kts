@@ -2,8 +2,8 @@ import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
     id("java")
-    id("org.jetbrains.kotlin.jvm") version "2.3.0"
-    id("org.jetbrains.intellij.platform") version "2.5.0"
+    id("org.jetbrains.kotlin.jvm") version "2.3.20"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 group = providers.gradleProperty("pluginGroup").get()
@@ -28,10 +28,12 @@ dependencies {
         if (!localIdeaPath.isNullOrBlank()) {
             local(localIdeaPath)
         } else {
-            intellijIdeaUltimate(providers.gradleProperty("platformVersion").get())
+            intellijIdea(providers.gradleProperty("platformVersion").get())
         }
         bundledPlugin("com.intellij.platform.vcs")
         bundledPlugin("com.intellij.mcpServer")
+        bundledModule("intellij.platform.externalSystem")
+        bundledModule("intellij.platform.externalSystem.impl")
         testFramework(TestFrameworkType.Platform)
         pluginVerifier()
         zipSigner()

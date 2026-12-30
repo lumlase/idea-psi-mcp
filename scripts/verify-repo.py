@@ -20,7 +20,7 @@ FORBIDDEN_PATTERNS = [
     re.compile(r"trigger-build-worker", re.IGNORECASE),
     re.compile(r"Lumlase-Dev-PostgreSQL", re.IGNORECASE),
 ]
-SKIP_DIRS = {".git", "target", "build", ".gradle", "node_modules", "sdk", "__pycache__"}
+SKIP_DIRS = {".git", "target", "build", ".gradle", ".intellijPlatform", "node_modules", "sdk", "__pycache__"}
 FORBIDDEN_EXTENSIONS = {".jar", ".zip", ".class"}
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 

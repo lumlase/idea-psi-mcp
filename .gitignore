@@ -1,6 +1,7 @@
 # Build outputs
 /plugin/build/
 /plugin/.gradle/
+/plugin/.intellijPlatform/
 /plugin/sdk/
 /cli/target/
 /extras/linux-server-mode/target/
