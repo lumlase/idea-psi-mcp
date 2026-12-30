@@ -156,7 +156,7 @@ jobs:
 
   publish-github-release:
     name: Create GitHub Release (All Platforms)
-    if: ${{ startsWith(github.ref, 'refs/tags/v') && needs.build-cli.result == 'success' && needs.build-plugin.result == 'success' }}
+    if: ${{ always() && startsWith(github.ref, 'refs/tags/v') && needs.build-cli.result == 'success' && needs.build-plugin.result == 'success' }}
     needs: [build-cli, build-cli-macos, build-plugin]
     runs-on: ubuntu-latest
     permissions:
