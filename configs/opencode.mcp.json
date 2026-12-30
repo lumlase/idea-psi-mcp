@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "idea": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64342/stream",
+      "enabled": true
+    },
+    "idea_control": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64344/mcp",
+      "enabled": true
+    }
+  }
+}

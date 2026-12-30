@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "protocolRevision": 2,
+  "skillVersion": "1.4.0",
+  "minPluginVersion": "0.1.34",
+  "recommendedPluginVersion": "0.1.54",
+  "requiredFiles": [
+    "SKILL.md",
+    "runtime-contract.json",
+    "references/on-demand-projects.md",
+    "references/background-diagnostics.md",
+    "references/semantic-and-debugging.md",
+    "references/tool-contract.md",
+    "references/postgresql.md",
+    "references/idea263-native-tools.md"
+  ]
+}

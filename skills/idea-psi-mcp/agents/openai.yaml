@@ -1,0 +1,4 @@
+interface:
+  display_name: "IDEA-PSI-MCP"
+  short_description: "IntelliJ IDEA MCP for structured search, patch, read-only PSI queries, shadow diagnostics, and PostgreSQL"
+  default_prompt: "Use idea-psi-mcp to bind the exact repository or worktree, run structured IDEA search/read/patch/PSI checks, and report any fallback boundaries."

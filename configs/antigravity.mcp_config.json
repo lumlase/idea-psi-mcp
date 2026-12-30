@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "idea": {
+      "serverUrl": "http://127.0.0.1:64342/stream"
+    },
+    "idea_control": {
+      "serverUrl": "http://127.0.0.1:64344/mcp"
+    }
+  }
+}

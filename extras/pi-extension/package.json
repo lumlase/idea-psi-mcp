@@ -1,0 +1,13 @@
+{
+  "name": "@lumlase/pi-idea-psi-mcp",
+  "version": "0.1.54",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Self-contained Pi extension providing high-level IntelliJ IDEA semantic navigation, shadow/physical PSI diagnostics, and read-only-safe PostgreSQL tools",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

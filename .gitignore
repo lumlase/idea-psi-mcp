@@ -1,0 +1,21 @@
+# Build outputs
+/plugin/build/
+/plugin/.gradle/
+/plugin/sdk/
+/cli/target/
+/extras/linux-server-mode/target/
+/extras/ts-client/dist/
+/extras/ts-client/node_modules/
+
+# IDE & OS metadata
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.tmp
+
+# Never commit binary plugin artifacts or proprietary IDE SDKs
+*.jar
+*.zip

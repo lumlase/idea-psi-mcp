@@ -1,0 +1,27 @@
+[package]
+name = "idea-psi-mcp-cli"
+version = "0.1.54"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+description = "Fast Rust CLI, one-command AI client installer, and local plugin builder for IDEA-PSI-MCP"
+repository = "https://github.com/lumlase/idea-psi-mcp"
+
+[dependencies]
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+hex = "0.4"
+quick-xml = "0.39"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "2.12.1", default-features = false, features = ["tls", "native-certs"] }
+url = "2"
+zip = { version = "4.6.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
