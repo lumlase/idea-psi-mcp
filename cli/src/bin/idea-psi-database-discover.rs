@@ -224,7 +224,9 @@ mod tests {
 
                 if method == "notifications/initialized" {
                     let mut w = stream;
-                    let _ = w.write_all(b"HTTP/1.1 202 Accepted\r\nContent-Length: 0\r\n\r\n");
+                    let _ = w.write_all(
+                        b"HTTP/1.1 202 Accepted\r\nConnection: close\r\nContent-Length: 0\r\n\r\n",
+                    );
                     continue;
                 }
                 let tool = req["params"]["name"].as_str().unwrap_or("");
@@ -262,7 +264,7 @@ mod tests {
                 let mut w = stream;
                 let _ = w.write_all(
                     format!(
-                        "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{resp_body}",
+                        "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{resp_body}",
                         resp_body.len()
                     )
                     .as_bytes(),
